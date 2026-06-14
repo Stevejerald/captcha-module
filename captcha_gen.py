@@ -62,7 +62,8 @@ class captchatext:
     def draw(self, image):
         color = (self.color[0], self.color[1], self.color[2], 255)
         font = ImageFont.truetype(FONTPATH[randint(0, 1)], randint(25, 27) * 10)
-        text = Image.new("RGBA", (font.getsize(self.letter)[0], 300), (0, 0, 0, 0))
+        bbox = font.getbbox(self.letter)
+        text = Image.new("RGBA", (bbox[2] - bbox[0], 300), (0, 0, 0, 0))
         textdraw = ImageDraw.Draw(text)
         textdraw.text((0, 0), self.letter, font=font, fill=color)
         text = text.rotate(self.angle, expand=True)
